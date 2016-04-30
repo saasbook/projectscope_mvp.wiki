@@ -1,5 +1,3 @@
-# General Metric to Visualization Overview
-
 * Each `Project` has a metric model
 * The model stores data relevant to the visualization
 * The routes for the models are nested under `projects`
