@@ -14,8 +14,11 @@ Pull Request data is gathered from GitHub using the OctoKit GitHub client (from 
 
 ## Slack Conversation
 
-The Slack Grade is calculated in three parts, where the sum of all three is at most 100:
-* num_messages_total (30 points)- Grades the total number of messages for the whole week. If the total messages is equal or greater than a threshold (default 100), then all points allocated to this part are given. If else, the points value given is:
-    `num_messages*(participation_total/num_message_threshhold)`.
-* msg_frequency_total (50 points)- The frequency of messages throughout the week. Grades the number of messages of each day.
-* participation_total (20 points)- Grades how equal were the messages distributed using the Gini coefficient. 
+The Slack metric on the left is a heat map of last week's  (Sunday-Saturday) conversation. Each square on the graphic represents a member of the team. The more green the whole graphic is, the more equal the week's conversation is.
+
+The Slack Grade for each week is calculated in three parts, where the sum of all three is at most 100:
+* num_messages_total (30 points)- Grades the total number of messages for the whole week. If the total messages is equal or greater than a threshold (default 100), then all points allocated to this part are given. If else, the points value given is: `num_messages*(participation_total/num_message_threshhold)`.
+* msg_frequency_total (50 points)- The frequency of messages throughout the week. Grades the number of messages of each day. The number of messages is examined each day. If there are 3 or more messages on a day, `msg_frequency_total/7` points are given for that day, none if otherwise.
+* participation_total (20 points)- Grades how equal were the messages distributed using the [[Gini coefficient|https://en.wikipedia.org/wiki/Gini_coefficient]]. The Gini coefficient takes in an array of the number of messages each member has in a week and returns a measurement for the distribution of the array. This value ranges from 0 (completely equal) to 1 (completely unequal). Points given are equal to: `participation_total*(1-gini_coefficient)`.
+
+The score displayed shows the score for last week's conversations while line graph displays the trend for that week and the two weeks prior.
