@@ -2,8 +2,6 @@
 
 GPA and Coverage values are extracted directly from parsing the html of the respective badges.
 
-## Score computation
-
 Both GPA and coverage values are normalized. The score is computed as:
 
 `score = 0.5 * normalized GPA + 0.5 * normalized coverage`
@@ -14,7 +12,7 @@ Pull Request data is gathered from GitHub using the OctoKit GitHub client (from 
 
 ## Slack Conversation
 
-The Slack metric on the left is a heat map of last week's  (Sunday-Saturday) conversation. Each square on the graphic represents a member of the team. The more green the whole graphic is, the more equal the week's conversation is.
+The Slack metric on the left is a heat map of last week's  (Sunday-Saturday) conversation. Each square on the graphic represents a member of the team. The more green the whole graphic is, the more equal the week's conversation is. On the right is the trend of Slack Grades.
 
 The Slack Grade for each week is calculated in three parts, where the sum of all three is at most 100:
 * num_messages_total (30 points)- Grades the total number of messages for the whole week. If the total messages is equal or greater than a threshold (default 100), then all points allocated to this part are given. If else, the points value given is: `num_messages*(participation_total/num_message_threshhold)`.
