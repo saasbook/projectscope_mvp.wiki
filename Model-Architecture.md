@@ -12,3 +12,6 @@ Currently, serialization is accomplished by delegating the ownership of the seri
 
 An example is the `SlackDataPoint` model object. This model represents a user in the `Project`'s Slack group. Since the number of users in a Slack group is variable, it does not make sense to have a field in the `SlackMetric` model for each user. Instead, `SlackMetric` `:has_many` `SlackDataPoints`. Then the `Project` model can access these data points via `project.slack_data_points`.
 
+# Metric Model Format
+
+A metric model needs to have a `get_data` method that will update the model's fields with new data (e.g. via API calls). The `get_data` method is called by `ProjectsController#index`.
